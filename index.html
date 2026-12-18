@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>신입 MD 포트폴리오</title>
+<meta name="description" content="매장에서 고객을 보고, 데이터로 확인하는 신입 MD 지원자의 포트폴리오">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  :root {
+    --orange: #fd853a;
+    --orange-soft: #feb273;
+    --orange-text: #d9500b; /* 흰 배경 위 글자용: 원본 주황은 대비가 낮음 */
+    --dark: #171717;
+    --navy: #1d2939;
+    --ink: #344054;
+    --muted: #667085;
+    --gray: #f2f4f7;
+    --radius: 40px;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 96px; }
+  body {
+    font-family: "Pretendard Variable", Pretendard, "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+    color: var(--ink); background: #fff; line-height: 1.65;
+    word-break: keep-all; overflow-wrap: break-word;
+  }
+  .wrap { width: min(1120px, 100% - 40px); margin-inline: auto; }
+  section { padding: 104px 0; }
+  h1, h2, h3 { line-height: 1.25; letter-spacing: -.02em; }
+  h2 { font-size: clamp(30px, 5vw, 46px); }
+  h2 span, h1 span { color: var(--orange-text); }
+  .dark h2 span, footer h2 span { color: var(--orange); }
+  ul { list-style: none; padding: 0; }
+  a:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
+
+  nav { position: sticky; top: 16px; z-index: 10; margin-top: 16px; }
+  nav ul {
+    display: flex; justify-content: space-between; gap: 4px; padding: 8px;
+    background: var(--dark); border-radius: 60px;
+  }
+  nav li { flex: 1; }
+  nav a {
+    display: block; padding: 12px 8px; border-radius: 60px;
+    color: #fff; text-align: center; text-decoration: none; white-space: nowrap;
+  }
+  nav a:hover { background: #333; }
+  nav li:first-child a { background: var(--orange); color: var(--dark); font-weight: 700; }
+
+  .hero { padding: 64px 0 0; text-align: center; }
+  .hello { display: inline-block; padding: 6px 20px; border: 1px solid var(--dark); border-radius: 40px; color: var(--dark); font-weight: 600; }
+  h1 { margin: 20px 0; font-size: clamp(34px, 6.4vw, 72px); color: var(--dark); }
+  .hero p { max-width: 660px; margin: 0 auto; font-size: 18px; }
+  .hero p + p { margin-top: 8px; }
+  .arch {
+    display: flex; align-items: flex-end; justify-content: center;
+    width: min(780px, 100%); min-height: 390px; margin: 48px auto 0; padding: 130px 52px 48px;
+    background: var(--orange-soft); border-radius: 390px 390px 0 0;
+  }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; width: 100%; }
+  .stats li { padding: 20px 12px; background: #fff; border-radius: 24px; font-size: 15px; }
+  .stats b { display: block; font-size: clamp(26px, 4vw, 40px); line-height: 1.2; color: var(--dark); }
+
+  .dark {
+    color: #fff; border-radius: var(--radius);
+    background: repeating-linear-gradient(155deg, transparent 0 70px, rgba(253,133,58,.07) 71px 74px, transparent 75px 130px), var(--dark);
+  }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 48px; }
+  .cards li {
+    display: flex; flex-direction: column; padding: 32px 28px;
+    border: 1px solid rgba(255,255,255,.35); border-radius: 32px; background: rgba(255,255,255,.09);
+  }
+  .cards h3 { padding-bottom: 20px; margin-bottom: 20px; border-bottom: 1px solid rgba(255,255,255,.25); font-size: 24px; }
+  .cards .proof { margin-top: auto; padding-top: 24px; color: var(--orange-soft); font-weight: 600; }
+
+  #experience h2, #certs h2 { text-align: center; }
+  .timeline { margin-top: 64px; }
+  .timeline > li { display: grid; grid-template-columns: 1fr 48px 1.35fr; gap: 28px; padding-bottom: 64px; position: relative; }
+  .timeline > li:last-child { padding-bottom: 0; }
+  .dot { position: relative; }
+  .dot::before {
+    content: ""; position: absolute; z-index: 1; top: 2px; left: 8px; width: 32px; height: 32px;
+    border: 5px solid #fff; border-radius: 50%; background: var(--orange); outline: 2px dashed var(--navy);
+  }
+  .timeline > li:nth-child(2) .dot::before { background: var(--navy); }
+  .timeline > li:not(:last-child) .dot::after { content: ""; position: absolute; top: 36px; bottom: -64px; left: 23px; border-left: 2px dashed var(--navy); }
+  .timeline h3 { font-size: 26px; }
+  .period { margin-top: 6px; color: var(--muted); }
+  .result { display: inline-block; margin-top: 18px; padding: 10px 18px; border-radius: 18px; background: #fff1e6; color: #a93c06; font-weight: 700; }
+  dl { display: grid; grid-template-columns: 72px 1fr; gap: 12px 16px; }
+  dt { font-weight: 700; color: var(--orange-text); }
+  dd { margin: 0; }
+
+  .gray { background: var(--gray); border-radius: var(--radius); }
+  .duo { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 48px; }
+  .duo li { padding: 32px 28px; background: #fff; border-radius: 32px; }
+  .duo h3 { margin-bottom: 12px; font-size: 21px; }
+
+  .pills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 48px; text-align: center; }
+  .pills li { padding: 28px 24px; border-radius: 32px; background: var(--gray); }
+  .pills b { display: block; margin-bottom: 6px; font-size: 20px; color: var(--dark); }
+
+  .ribbon { overflow: hidden; padding: 26px 0; background: #ff6b1a; border-radius: 24px; }
+  .ribbon p {
+    width: 110%; margin-left: -5%; padding: 8px 0; transform: rotate(-1.5deg); background: #fff; color: var(--dark);
+    font-size: clamp(20px, 3.4vw, 36px); font-weight: 600; text-align: center; white-space: nowrap;
+  }
+  .ribbon i { color: var(--orange); font-style: normal; margin: 0 .3em; }
+
+  footer { margin-top: 104px; padding: 72px 0 32px; background: #272727; color: #fff; border-radius: var(--radius) var(--radius) 0 0; }
+  .credit { margin-top: 56px; padding-top: 24px; border-top: 1px solid #555; color: #c4c8cf; font-size: 14px; }
+
+  @media (max-width: 800px) {
+    :root { --radius: 28px; }
+    section { padding: 72px 0; }
+    .hero { padding: 44px 0 0; }
+    .hero p { font-size: 16px; }
+    nav a { padding: 11px 4px; font-size: 15px; }
+    .arch { min-height: 0; padding: 112px 18px 28px; }
+    .stats { gap: 8px; }
+    .stats li { padding: 14px 6px; border-radius: 18px; font-size: 13px; }
+    .cards, .duo, .pills { grid-template-columns: 1fr; gap: 14px; margin-top: 32px; }
+    .timeline { margin-top: 40px; }
+    .timeline > li { grid-template-columns: 40px 1fr; gap: 20px 12px; padding-bottom: 52px; }
+    .dot { grid-column: 1; grid-row: 1 / 3; }
+    .dot::before { left: 2px; }
+    .timeline > li:not(:last-child) .dot::after { left: 17px; bottom: -52px; }
+    .timeline h3 { font-size: 22px; }
+    dl { grid-template-columns: 1fr; gap: 2px; }
+    dd { margin-bottom: 12px; }
+    footer { margin-top: 72px; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body id="top">
+
+<nav class="wrap" aria-label="주 메뉴">
+  <ul>
+    <li><a href="#top">홈</a></li>
+    <li><a href="#strengths">강점</a></li>
+    <li><a href="#experience">경험</a></li>
+    <li><a href="#certs">자격증</a></li>
+  </ul>
+</nav>
+
+<main>
+  <section class="hero wrap">
+    <!-- 채우기: 이름을 넣으려면 아래 문구를 "신입 MD 지원자 OOO입니다"로 바꾸세요 -->
+    <span class="hello">안녕하세요, 신입 MD 지원자입니다</span>
+    <h1>매장에서 <span>고객</span>을 보고,<br><span>데이터</span>로 확인합니다</h1>
+    <p>올리브영 매장에서 고객 동선을 관찰해 진열을 바꿨고, 화장품 브랜드 인턴으로 숏폼 콘텐츠를 기획하고 조회수 데이터를 분석했습니다.</p>
+    <p>매장과 브랜드, 오프라인과 온라인을 모두 이해하는 MD가 되겠습니다.</p>
+    <div class="arch">
+      <ul class="stats">
+        <li><b>약 2배</b>선크림 하루 판매</li>
+        <li><b>약 1만</b>콘텐츠 평균 조회수</li>
+        <li><b>30%+</b>팔로워 증가</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="dark" id="strengths">
+    <div class="wrap">
+      <h2>저의 <span>강점</span></h2>
+      <ul class="cards">
+        <li>
+          <h3>현장 관찰을 매출로</h3>
+          <p>고객 행동에서 판매 기회를 찾아 바로 실행합니다.</p>
+          <p class="proof">올리브영: 선크림 진열 변경으로 하루 판매 약 2배</p>
+        </li>
+        <li>
+          <h3>트렌드를 읽고 알리는 힘</h3>
+          <p>소비자가 정보를 얻는 방식에 맞춰 상품을 알립니다.</p>
+          <p class="proof">A사: 숏폼·유튜브 평균 조회수 약 1만, 팔로워 30% 이상 증가</p>
+        </li>
+        <li>
+          <h3>데이터로 판단하는 습관</h3>
+          <p>감이 아니라 숫자로 확인하고 다음 행동을 정합니다.</p>
+          <p class="proof">A사: 조회수 분석으로 숏폼 비중 확대</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap" id="experience">
+    <h2>대표 <span>경험</span></h2>
+    <!-- 채우기: 기간을 넣으려면 각 period 줄에 "2025.01 ~ 2025.06"처럼 덧붙이세요 -->
+    <ol class="timeline" style="list-style:none;padding:0">
+      <li>
+        <div>
+          <h3>올리브영 매장,<br>올영세일 진열 개선</h3>
+          <p class="period">아르바이트 · 6개월</p>
+          <p class="result">선크림 하루 판매 약 2배</p>
+        </div>
+        <div class="dot" aria-hidden="true"></div>
+        <dl>
+          <dt>상황</dt><dd>올영세일 기간에 계산 대기 줄이 길어졌습니다.</dd>
+          <dt>판단</dt><dd>줄을 서서 기다리는 동안 손 닿는 곳의 상품을 집어 갈 것이라고 봤습니다.</dd>
+          <dt>행동</dt><dd>선크림을 계산대 앞으로 옮겨 진열했습니다.</dd>
+          <dt>배운 점</dt><dd>같은 상품이라도 고객이 머무는 곳에 따라 매출이 달라집니다. MD는 상품뿐 아니라 고객의 동선까지 함께 설계해야 합니다.</dd>
+          <dt>그 밖에</dt><dd>접객, 상품 진열, 재고 관리 등 매장 운영 전반을 경험했습니다.</dd>
+        </dl>
+      </li>
+      <li>
+        <div>
+          <h3>화장품 브랜드 A사,<br>SNS 콘텐츠 기획·제작</h3>
+          <p class="period">인턴 · 3개월</p>
+          <p class="result">평균 조회수 약 1만 · 팔로워 30% 이상 증가</p>
+        </div>
+        <div class="dot" aria-hidden="true"></div>
+        <dl>
+          <dt>상황</dt><dd>소비자들이 숏폼과 SNS로 상품 정보를 검색하고 공유하는 흐름이 강해졌습니다.</dd>
+          <dt>행동</dt><dd>회사와 상품을 알리는 숏폼과 5분짜리 정보형 유튜브 영상을 기획하고 제작했습니다.</dd>
+          <dt>배운 점</dt><dd>상품의 가치는 소비자가 정보를 찾는 곳에, 소비자가 원하는 형식으로 전달해야 닿습니다.</dd>
+        </dl>
+      </li>
+      <li>
+        <div>
+          <h3>콘텐츠 성과<br>데이터 분석</h3>
+          <p class="period">A사 인턴 중</p>
+          <p class="result">분석 결과로 숏폼 비중 확대</p>
+        </div>
+        <div class="dot" aria-hidden="true"></div>
+        <dl>
+          <dt>행동</dt><dd>콘텐츠별 조회수를 엑셀로 정리하고, 추이를 분석해 보고서로 작성했습니다.</dd>
+          <dt>발견</dt><dd>정보형 영상보다 숏폼의 조회수가 더 높았습니다.</dd>
+          <!-- 채우기: 조회수가 높았던 숏폼의 공통점 1~2개를 아래에 덧붙이면 더 좋아요 -->
+          <dt>실행</dt><dd>숏폼 비중을 늘리고, 조회수가 높은 숏폼의 차별점을 찾아 다음 콘텐츠 기획에 반영했습니다.</dd>
+          <dt>배운 점</dt><dd>성과를 기록하고 비교하면 다음에 할 일이 보입니다. MD의 매출 분석도 같은 흐름이라고 생각합니다.</dd>
+        </dl>
+      </li>
+    </ol>
+  </section>
+
+  <section class="gray">
+    <div class="wrap">
+      <h2>그 밖의 <span>경험과 학력</span></h2>
+      <ul class="duo">
+        <li>
+          <h3>카페 아르바이트 · 1년</h3>
+          <p>커피와 디저트, 그리고 공간이 고객에게 어떤 경험이 되는지 체감했습니다. 상품은 진열되는 공간과 함께 기억된다는 것을 배웠습니다.</p>
+        </li>
+        <li>
+          <h3>팀 과제 리더·발표</h3>
+          <p>팀원의 의견을 모아 기획 방향을 정하고, 결과를 발표로 설득했습니다. 브랜드사, 유관 부서와 협업하는 MD 업무로 이어지는 경험입니다.</p>
+        </li>
+        <li>
+          <!-- 채우기: 학교 이름, 재학/졸업 예정 연도 -->
+          <h3>사회복지학과</h3>
+          <p>사람의 필요를 관찰하고 해결하는 관점을 배웠습니다.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap" id="certs">
+    <h2>보유 <span>자격증</span></h2>
+    <!-- 채우기: 데이터분석 자격증의 정확한 명칭, 컴퓨터활용능력 급수 -->
+    <ul class="pills">
+      <li><b>데이터분석 자격증</b>매출·고객 데이터 분석</li>
+      <li><b>컴퓨터활용능력</b>엑셀로 판매·재고 데이터 정리</li>
+      <li><b>물류관리사</b>재고 흐름과 온·오프라인 배송 구조 이해</li>
+    </ul>
+  </section>
+
+  <div class="ribbon" aria-hidden="true">
+    <p>고객 관찰<i>✦</i>상품 진열<i>✦</i>트렌드<i>✦</i>콘텐츠 기획<i>✦</i>데이터 분석<i>✦</i>협업</p>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <h2>매장과 온라인을 잇는 <span>MD</span>가 되겠습니다</h2>
+    <!-- 채우기: 이메일을 공개하려면 여기에 <p><a href="mailto:...">...</a></p>를 넣으세요 -->
+    <p class="credit">디자인 출처: Fawziuiux, “Portfolio | Personal Portfolio | 5+” (Figma Community)를 참고해 수정했습니다.</p>
+  </div>
+</footer>
+
+</body>
+</html>

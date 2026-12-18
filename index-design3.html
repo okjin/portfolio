@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>신입 MD 포트폴리오</title>
+<meta name="description" content="매장에서 고객을 보고, 데이터로 확인하는 신입 MD 지원자의 포트폴리오">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  :root { --yellow: #fdc435; --bg: #f9faff; --ink: #25282b; --muted: #5f656b; }
+  * { box-sizing: border-box; margin: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    position: relative; overflow-x: hidden;
+    font-family: "Pretendard Variable", Pretendard, "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+    background: var(--bg); color: var(--ink); line-height: 1.7;
+    word-break: keep-all; overflow-wrap: break-word;
+  }
+  .wrap { width: min(1120px, 100% - 40px); margin-inline: auto; }
+  h1, h2, h3 { font-family: "Noto Serif KR", Batang, serif; line-height: 1.35; letter-spacing: -.02em; }
+  ul { list-style: none; padding: 0; }
+  a { color: inherit; }
+  a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+  section { padding: 72px 0; }
+
+  header { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; }
+  header ul { display: flex; gap: 36px; }
+  header a { display: block; padding: 8px 0; text-decoration: none; font-weight: 600; }
+  header a:hover { text-decoration: underline; text-underline-offset: 6px; }
+
+  .blob { position: absolute; z-index: -1; top: 0; right: 0; width: min(50vw, 760px); }
+  .blob svg { display: block; width: 100%; height: auto; }
+  .hero { position: relative; display: flex; align-items: center; min-height: min(39vw, 590px); padding: 32px 0; }
+  .intro { width: 48%; }
+  .role { color: #8a6100; font-weight: 700; }
+  h1 { margin: 12px 0 20px; font-size: clamp(32px, 4.1vw, 54px); }
+  .intro p:not(.role) { max-width: 480px; margin-bottom: 8px; color: var(--muted); font-size: 18px; }
+  .buttons { display: flex; gap: 12px; margin-top: 24px; }
+  .buttons a { padding: 10px 24px; border: 2px solid var(--ink); border-radius: 8px; font-weight: 600; text-decoration: none; }
+  .buttons a:first-child { background: var(--yellow); border-color: var(--yellow); }
+  .stats { position: absolute; top: 0; right: 0; display: grid; gap: 14px; width: 250px; }
+  .stats li { padding: 12px 22px; border-radius: 18px; background: #fff; box-shadow: 0 8px 24px rgba(90,60,0,.14); }
+  .stats b { display: block; font-size: 30px; line-height: 1.25; }
+
+  .title { text-align: center; font-size: clamp(28px, 4vw, 42px); }
+  .title::after { content: ""; display: block; width: 100px; height: 4px; margin: 14px auto 0; border-radius: 4px; background: var(--yellow); }
+
+  .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 48px; }
+  .three li { padding: 32px 28px; border-radius: 24px; background: #fff; box-shadow: 0 10px 50px rgba(80,90,150,.1); }
+  .three h3 { margin-bottom: 12px; font-size: 21px; }
+  .three p { color: var(--muted); }
+  .three .proof { margin-top: 14px; padding-left: 12px; border-left: 4px solid var(--yellow); color: var(--ink); font-weight: 600; }
+
+  .project { display: grid; grid-template-columns: 1fr 1fr; max-width: 1000px; margin: 64px auto 0; overflow: hidden; border-radius: 24px; background: #fff; box-shadow: 0 10px 60px rgba(80,90,150,.12); }
+  .project:nth-of-type(even) .art { order: -1; }
+  .text { padding: 48px 44px; }
+  .text h3 { font-size: 28px; }
+  .period { margin-top: 4px; color: var(--muted); }
+  .result { display: inline-block; margin: 16px 0 20px; padding: 6px 16px; border: 1.5px solid var(--ink); border-radius: 30px; font-weight: 700; }
+  dt { font-weight: 700; }
+  dd { margin: 0 0 10px; color: var(--muted); }
+  .art { display: grid; place-items: center; padding: 32px; background: #ffe9ae; }
+  .art svg { width: min(100%, 340px); height: auto; }
+  .project:nth-of-type(even) .art { background: #e6e9f5; }
+
+  footer { position: relative; margin-top: 40px; padding: 40px 0 0; text-align: center; }
+  footer h2 { font-size: clamp(24px, 3.4vw, 36px); }
+  .wave { display: block; width: 100%; height: clamp(90px, 16vw, 230px); margin-bottom: -1px; }
+  .credit { padding: 12px 20px 32px; background: var(--yellow); font-size: 14px; }
+
+  @media (max-width: 960px) {
+    section { padding: 56px 0; }
+    header ul { gap: 20px; }
+    .blob { display: none; }
+    .hero { display: block; min-height: 0; padding: 28px 0 40px; }
+    .intro { width: auto; }
+    .intro p:not(.role) { font-size: 16px; }
+    .stats {
+      position: static; grid-template-columns: repeat(3, 1fr); gap: 8px; width: auto; margin-top: 40px;
+      padding: 48px 16px; background: var(--yellow); border-radius: 60px 130px 70px 120px / 60px 70px 80px 70px;
+    }
+    .stats li { padding: 12px 4px; text-align: center; font-size: 13px; line-height: 1.5; }
+    .stats b { font-size: 24px; }
+    .three { grid-template-columns: 1fr; gap: 16px; margin-top: 36px; }
+  }
+  @media (max-width: 720px) {
+    .project { grid-template-columns: 1fr; margin-top: 36px; }
+    .project .art { order: -1; padding: 24px; }
+    .art svg { width: 230px; }
+    .text { padding: 28px 24px; }
+    .text h3 { font-size: 23px; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<div class="blob" aria-hidden="true">
+  <svg viewBox="487 0 486 425"><path fill="#fdc435" d="M562 0C572 110 487 150 487 220C487 300 590 280 640 305C710 340 710 425 800 425C880 425 945 370 973 325V0Z"/></svg>
+</div>
+
+<header class="wrap">
+  <!-- 채우기: 이름을 넣으려면 "MD 포트폴리오"를 바꾸세요 -->
+  <strong>MD 포트폴리오</strong>
+  <nav aria-label="주 메뉴">
+    <ul>
+      <li><a href="#strengths">강점</a></li>
+      <li><a href="#experience">경험</a></li>
+      <li><a href="#certs">자격증</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <div class="hero wrap">
+    <div class="intro">
+      <p class="role">신입 MD 지원자</p>
+      <h1>매장에서 고객을 보고,<br>데이터로 확인합니다</h1>
+      <p>올리브영 매장에서 고객 동선을 관찰해 진열을 바꿨고, 화장품 브랜드 인턴으로 숏폼 콘텐츠를 기획하고 조회수 데이터를 분석했습니다.</p>
+      <p>매장과 브랜드, 오프라인과 온라인을 모두 이해하는 MD가 되겠습니다.</p>
+      <div class="buttons"><a href="#experience">경험 보기</a><a href="#strengths">강점 보기</a></div>
+    </div>
+    <ul class="stats">
+      <li><b>약 2배</b>선크림 하루 판매</li>
+      <li><b>약 1만</b>콘텐츠 평균 조회수</li>
+      <li><b>30%+</b>팔로워 증가</li>
+    </ul>
+  </div>
+
+  <section class="wrap" id="strengths">
+    <h2 class="title">강점</h2>
+    <ul class="three">
+      <li>
+        <h3>현장 관찰을 매출로</h3>
+        <p>고객 행동에서 판매 기회를 찾아 바로 실행합니다.</p>
+        <p class="proof">올리브영: 선크림 진열 변경으로 하루 판매 약 2배</p>
+      </li>
+      <li>
+        <h3>트렌드를 읽고 알리는 힘</h3>
+        <p>소비자가 정보를 얻는 방식에 맞춰 상품을 알립니다.</p>
+        <p class="proof">A사: 숏폼·유튜브 평균 조회수 약 1만, 팔로워 30% 이상 증가</p>
+      </li>
+      <li>
+        <h3>데이터로 판단하는 습관</h3>
+        <p>감이 아니라 숫자로 확인하고 다음 행동을 정합니다.</p>
+        <p class="proof">A사: 조회수 분석으로 숏폼 비중 확대</p>
+      </li>
+    </ul>
+  </section>
+
+  <section class="wrap" id="experience">
+    <h2 class="title">대표 경험</h2>
+    <!-- 채우기: 기간을 넣으려면 각 period 줄에 "2025.01 ~ 2025.06"처럼 덧붙이세요 -->
+    <article class="project">
+      <div class="text">
+        <h3>올리브영 매장,<br>올영세일 진열 개선</h3>
+        <p class="period">아르바이트 · 6개월</p>
+        <p class="result">선크림 하루 판매 약 2배</p>
+        <dl>
+          <dt>상황</dt><dd>올영세일 기간에 계산 대기 줄이 길어졌습니다.</dd>
+          <dt>판단</dt><dd>줄을 서서 기다리는 동안 손 닿는 곳의 상품을 집어 갈 것이라고 봤습니다.</dd>
+          <dt>행동</dt><dd>선크림을 계산대 앞으로 옮겨 진열했습니다.</dd>
+          <dt>배운 점</dt><dd>같은 상품이라도 고객이 머무는 곳에 따라 매출이 달라집니다. MD는 상품뿐 아니라 고객의 동선까지 함께 설계해야 합니다.</dd>
+          <dt>그 밖에</dt><dd>접객, 상품 진열, 재고 관리 등 매장 운영 전반을 경험했습니다.</dd>
+        </dl>
+      </div>
+      <div class="art" aria-hidden="true">
+        <!-- 계산대 앞 선크림과 대기 줄 -->
+        <svg viewBox="0 0 340 260" fill="#25282b">
+          <rect x="10" y="150" width="110" height="90" rx="8"/><rect x="30" y="112" width="50" height="34" rx="5"/>
+          <g fill="#fdc435" stroke="#25282b" stroke-width="3"><rect x="130" y="166" width="22" height="44" rx="5"/><rect x="158" y="166" width="22" height="44" rx="5"/></g>
+          <rect x="126" y="212" width="60" height="28" rx="4" fill="#fff"/>
+          <rect x="136" y="156" width="10" height="10"/><rect x="164" y="156" width="10" height="10"/>
+          <circle cx="218" cy="122" r="17"/><rect x="200" y="144" width="36" height="96" rx="16"/>
+          <g opacity=".65"><circle cx="264" cy="122" r="17"/><rect x="246" y="144" width="36" height="96" rx="16"/></g>
+          <g opacity=".35"><circle cx="310" cy="122" r="17"/><rect x="292" y="144" width="36" height="96" rx="16"/></g>
+          <circle cx="155" cy="60" r="20" fill="#fdc435"/><path d="M155 26v-12M155 106v-12M121 60h-12M201 60h-12M131 36l-8-8M187 92l-8-8M179 36l8-8M123 92l8-8" stroke="#fdc435" stroke-width="5" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </article>
+
+    <article class="project">
+      <div class="text">
+        <h3>화장품 브랜드 A사,<br>SNS 콘텐츠 기획·제작</h3>
+        <p class="period">인턴 · 3개월</p>
+        <p class="result">조회수 약 1만 · 팔로워 30%+</p>
+        <dl>
+          <dt>상황</dt><dd>소비자들이 숏폼과 SNS로 상품 정보를 검색하고 공유하는 흐름이 강해졌습니다.</dd>
+          <dt>행동</dt><dd>회사와 상품을 알리는 숏폼과 5분짜리 정보형 유튜브 영상을 기획하고 제작했습니다.</dd>
+          <dt>결과</dt><dd>평균 조회수 약 1만 회를 기록했고, 3개월 동안 팔로워가 30% 이상 늘었습니다.</dd>
+          <dt>배운 점</dt><dd>상품의 가치는 소비자가 정보를 찾는 곳에, 소비자가 원하는 형식으로 전달해야 닿습니다.</dd>
+        </dl>
+      </div>
+      <div class="art" aria-hidden="true">
+        <!-- 숏폼(세로)과 유튜브(가로) 화면 -->
+        <svg viewBox="0 0 340 260">
+          <rect x="30" y="10" width="126" height="240" rx="20" fill="#25282b"/><rect x="40" y="24" width="106" height="212" rx="10" fill="#fdc435"/>
+          <path d="M78 102v52l42-26z" fill="#fff"/>
+          <rect x="52" y="200" width="60" height="7" rx="3" fill="#25282b"/><rect x="52" y="214" width="40" height="7" rx="3" fill="#25282b"/>
+          <rect x="176" y="76" width="150" height="100" rx="12" fill="#25282b"/><rect x="184" y="84" width="134" height="76" rx="6" fill="#fff"/>
+          <path d="M240 106v32l26-16z" fill="#25282b"/><rect x="184" y="165" width="80" height="4" rx="2" fill="#fdc435"/>
+        </svg>
+      </div>
+    </article>
+
+    <article class="project">
+      <div class="text">
+        <h3>콘텐츠 성과<br>데이터 분석</h3>
+        <p class="period">A사 인턴 중</p>
+        <p class="result">분석 결과로 숏폼 비중 확대</p>
+        <dl>
+          <dt>행동</dt><dd>콘텐츠별 조회수를 엑셀로 정리하고, 추이를 분석해 보고서로 작성했습니다.</dd>
+          <dt>발견</dt><dd>정보형 영상보다 숏폼의 조회수가 더 높았습니다.</dd>
+          <!-- 채우기: 조회수가 높았던 숏폼의 공통점 1~2개를 아래에 덧붙이면 더 좋아요 -->
+          <dt>실행</dt><dd>숏폼 비중을 늘리고, 조회수가 높은 숏폼의 차별점을 찾아 다음 콘텐츠 기획에 반영했습니다.</dd>
+          <dt>배운 점</dt><dd>성과를 기록하고 비교하면 다음에 할 일이 보입니다. MD의 매출 분석도 같은 흐름이라고 생각합니다.</dd>
+        </dl>
+      </div>
+      <div class="art" aria-hidden="true">
+        <!-- 표를 돋보기로 살펴보는 그림. 실제 수치가 없어 그래프는 쓰지 않음 -->
+        <svg viewBox="0 0 340 260">
+          <rect x="30" y="24" width="220" height="200" rx="14" fill="#fff"/><path d="M30 38a14 14 0 0 1 14-14h192a14 14 0 0 1 14 14v26H30z" fill="#25282b"/>
+          <path d="M30 104h220M30 144h220M30 184h220M104 64v160M177 64v160" stroke="#c9cdd3" stroke-width="3"/>
+          <rect x="106" y="106" width="70" height="37" fill="#fdc435"/>
+          <circle cx="226" cy="158" r="48" fill="#fff" fill-opacity=".75" stroke="#25282b" stroke-width="10"/><path d="M262 194l42 42" stroke="#25282b" stroke-width="16" stroke-linecap="round"/>
+          <path d="M204 158l16 16 30-32" fill="none" stroke="#fdc435" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+    </article>
+  </section>
+
+  <section class="wrap">
+    <h2 class="title">그 밖의 경험과 학력</h2>
+    <ul class="three">
+      <li>
+        <h3>카페 아르바이트 · 1년</h3>
+        <p>커피와 디저트, 그리고 공간이 고객에게 어떤 경험이 되는지 체감했습니다. 상품은 진열되는 공간과 함께 기억된다는 것을 배웠습니다.</p>
+      </li>
+      <li>
+        <h3>팀 과제 리더·발표</h3>
+        <p>팀원의 의견을 모아 기획 방향을 정하고, 결과를 발표로 설득했습니다. 브랜드사, 유관 부서와 협업하는 MD 업무로 이어지는 경험입니다.</p>
+      </li>
+      <li>
+        <!-- 채우기: 학교 이름, 재학/졸업 예정 연도 -->
+        <h3>사회복지학과</h3>
+        <p>사람의 필요를 관찰하고 해결하는 관점을 배웠습니다.</p>
+      </li>
+    </ul>
+  </section>
+
+  <section class="wrap" id="certs">
+    <h2 class="title">자격증</h2>
+    <!-- 채우기: 데이터분석 자격증의 정확한 명칭, 컴퓨터활용능력 급수 -->
+    <ul class="three">
+      <li><h3>데이터분석 자격증</h3><p>매출·고객 데이터 분석</p></li>
+      <li><h3>컴퓨터활용능력</h3><p>엑셀로 판매·재고 데이터 정리</p></li>
+      <li><h3>물류관리사</h3><p>재고 흐름과 온·오프라인 배송 구조 이해</p></li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <h2 class="wrap">매장과 온라인을 잇는 MD가 되겠습니다</h2>
+  <!-- 채우기: 이메일을 공개하려면 여기에 <p><a href="mailto:...">...</a></p>를 넣으세요 -->
+  <svg class="wave" viewBox="0 0 973 232" preserveAspectRatio="none" aria-hidden="true"><path fill="#fdc435" d="M0 174C80 135 150 100 230 100C330 100 400 155 490 155C620 155 690 50 973 0V232H0Z"/></svg>
+  <p class="credit">디자인 출처: Fawziuiux, “Portfolio | Personal Portfolio | 5+” (Figma Community)를 참고해 수정했습니다.</p>
+</footer>
+
+</body>
+</html>
